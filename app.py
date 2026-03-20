@@ -52,7 +52,7 @@ HTML_TEMPLATE = """
 </html>
 """
 
-# 📄 Extract text from PDF
+# Extract text from PDF
 def extract_text(pdf_file):
     reader = PyPDF2.PdfReader(pdf_file)
     text = ""
@@ -90,7 +90,7 @@ Return ONLY valid JSON in this format:
     return response.text
 
 
-# 🎯 Parse Gemini output
+# Parse Gemini output
 import json
 
 def parse_output(text):
@@ -121,7 +121,7 @@ def parse_output(text):
     return result
 
 
-# 🌐 Route
+# Route
 @app.route("/", methods=["GET", "POST"])
 def index():
     results = []
@@ -143,7 +143,7 @@ def index():
                 "recommendation": parsed["recommendation"]
             })
 
-        # 🔽 Sort by score
+        # Sort by score
         results = sorted(results, key=lambda x: int(x["score"]) if x["score"].isdigit() else 0, reverse=True)
 
     return render_template_string(HTML_TEMPLATE, results=results)
